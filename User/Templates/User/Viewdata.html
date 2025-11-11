@@ -1,0 +1,156 @@
+{% extends 'User/Head.html' %}
+{% block content %}
+
+<div class="encryption-container">
+    <h1>Encryption Data Records</h1>
+
+    {% if data %}
+    <form action="" method="post">
+        {% csrf_token %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Slno</th>
+                    <th>User</th>
+                    <th>Encryption File</th>
+                    <th>Encryption Text</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ i.user_id.user_name }}</td>
+
+                    <td>
+                        {% if i.encryptiondata_file %}
+                        <a href="/{{ i.encryptiondata_file }}" download class="download-link">Download File</a>
+                        {% else %}
+                        <span class="no-file">No file</span>
+                        {% endif %}
+                    </td>
+
+                    <td class="text-cell">{{ i.encryptiondata_text }}</td>
+                    <td>{{ i.encryptiondata_date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </form>
+    {% else %}
+    <p class="no-data">No encryption data records found.</p>
+    {% endif %}
+</div>
+
+<!-- CSS Styling -->
+<style>
+    /* Container Styling */
+    .encryption-container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 20px;
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.7);
+        box-shadow: 0 0 20px rgba(255, 165, 0, 0.7);
+        text-align: center;
+        color: #fff;
+    }
+
+    h1 {
+        color: #f39c12;
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    /* Table Styling */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        border: 1px solid #f39c12;
+        text-align: center;
+        font-size: 16px;
+    }
+
+    th {
+        background: rgba(0, 0, 0, 0.8);
+        color: #f39c12;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    tr:nth-child(even) {
+        background: rgba(255, 165, 0, 0.1);
+    }
+
+    tr:hover {
+        background: rgba(255, 165, 0, 0.3);
+    }
+
+    /* Download link styling */
+    .download-link {
+        color: #4caf50;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .download-link:hover {
+        color: #2e7d32;
+    }
+
+    /* If no file exists */
+    .no-file {
+        color: #e74c3c;
+        font-weight: bold;
+    }
+
+    /* Text cell styling */
+    .text-cell {
+        max-width: 250px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        cursor: pointer;
+    }
+
+    .text-cell:hover {
+        white-space: normal;
+        background-color: rgba(0, 0, 0, 0.8);
+        transition: 0.3s;
+    }
+
+    /* No data message */
+    .no-data {
+        color: #e74c3c;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        th,
+        td {
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        h1 {
+            font-size: 20px;
+        }
+
+        .text-cell {
+            max-width: 150px;
+        }
+    }
+</style>
+
+{% endblock content %}

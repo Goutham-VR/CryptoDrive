@@ -1,0 +1,141 @@
+{% extends 'User/Head.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <style>
+        /* Profile Section Styling */
+        #profile-section {
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            width: 50%;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.9);
+            text-align: center;
+        }
+
+        /* Profile Heading */
+        #profile-section h1 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1cc08f;
+            margin-bottom: 15px;
+        }
+
+        /* Profile Table Styling */
+        .profile-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        /* Table Rows */
+        .profile-table tr {
+            border-bottom: 1px solid #555;
+        }
+
+        /* Table Data Cells */
+        .profile-table td {
+            padding: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Table Header */
+        .profile-header {
+            background: #1cc08f;
+            font-weight: bold;
+            color: #000;
+            padding: 12px;
+            border-radius: 5px 5px 0 0;
+        }
+
+        /* Profile Actions (buttons row) */
+        .profile-actions {
+            padding-top: 15px;
+        }
+
+        /* Buttons Styling */
+        .btn {
+            background: #4db8ff;
+            color: #fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s ease;
+            font-weight: bold;
+        }
+
+        /* Alternate Button */
+        .btn-alt {
+            background: #108149;
+            color: #000;
+        }
+
+        /* Hover Effects */
+        .btn:hover,
+        .btn-alt:hover {
+            background: #fff;
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        /* Mobile Responsive Adjustments */
+        @media (max-width: 768px) {
+            #profile-section {
+                width: 90%;
+            }
+
+            .profile-table td {
+                font-size: 1rem;
+            }
+
+            .btn {
+                display: block;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section id="profile-section">
+        <h1>My Profile</h1>
+        <table class="profile-table">
+            <tr>
+                <td class="profile-header" colspan="2"><img src="{{user.user_photo.url}}" alt=""></td>
+            </tr>
+            <tr>
+                <td>Name</td>
+                <td>{{ user.user_name }}</td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td>{{ user.user_email }}</td>
+            </tr>
+            <tr>
+                <td>Contact</td>
+                <td>{{ user.user_contact }}</td>
+            </tr>
+            <tr>
+                <td>Address</td>
+                <td>{{ user.user_address }}</td>
+            </tr>
+            <tr>
+                <td class="profile-actions" colspan="2">
+                    <a href="{% url 'User:Editprofile' %}" class="btn">Edit Profile</a>
+                    <a href="{% url 'User:Changepassword' %}" class="btn btn-alt">Change Password</a>
+                </td>
+            </tr>
+        </table>
+    </section>
+</body>
+
+</html>
+{% endblock content %}

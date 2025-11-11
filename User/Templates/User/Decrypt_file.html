@@ -1,0 +1,128 @@
+{% extends 'User/Head.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encryption App</title>
+
+    <style>
+        /* Background Styling */
+
+
+        /* Container Styling */
+        .encryption-container {
+            width: 40%;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.9);
+            text-align: center;
+        }
+
+        /* Heading Styling */
+        h1 {
+            color: #3afae0;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Form Styling */
+        form {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"],
+        input[type="file"] {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #3afae0;
+            border-radius: 5px;
+            background: #fff;
+            color: #000;
+            font-size: 14px;
+        }
+
+        /* Button Styling */
+        .submit {
+            background: linear-gradient(to right, #3afae0, #3afae0);
+            border: none;
+            color: #000;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s ease;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .submit:hover {
+            background: #3b3b3b;
+            color: #36ffc3;
+        }
+
+        /* Result Styling */
+        p {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        p strong {
+            color: #3afae0;
+        }
+
+        /* Error Message Styling */
+        p.error {
+            color: #00b100;
+            font-size: 16px;
+        }
+
+        /* Responsive Styling */
+        @media (max-width: 768px) {
+            .encryption-container {
+                width: 90%;
+            }
+
+            input[type="text"],
+            input[type="file"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="encryption-container">
+        <h1>Decryption App</h1>
+
+        <!-- Generate Key -->
+       
+
+        <!-- Decrypt File -->
+        <form method="post" action="{% url 'User:decrypt_file' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="file" required>
+            <input type="text" name="key" placeholder="Enter decryption key" required>
+            <br>
+            <button class="submit" type="submit">Decrypt File</button>
+        </form>
+        {% if decrypted_file %}
+        <p><strong>Decrypted File:</strong> {{ decrypted_file }}</p>
+        {% endif %}
+
+        <!-- Error Messages -->
+        {% if error %}
+        <p class="error"><strong>Error:</strong> {{ error }}</p>
+        {% endif %}
+    </div>
+</body>
+
+</html>
+{% endblock content %}

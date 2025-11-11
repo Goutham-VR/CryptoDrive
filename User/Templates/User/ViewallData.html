@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="tab-pane fade" id="steg-viewdata" role="tabpanel">
+                    <h2 class="steg-section-title">Encryption Records</h2>
+                    {% if data %}
+                        <div class="steg-table-container">
+                            <table class="table steg-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>User</th>
+                                        <th>Encrypted File</th>
+                                        <th>Hidden Text</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for i in data %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ i.user_id.user_name }}</td>
+                                        <td>
+                                            {% if i.encryptiondata_file %}
+                                            <a href="/{{ i.encryptiondata_file }}" download class="steg-download-link">
+                                                <i class="fas fa-file-download me-1"></i>Download
+                                            </a>
+                                            {% else %}
+                                            <span class="steg-no-file">No file</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="steg-text-cell" title="{{ i.encryptiondata_text }}">
+                                            {{ i.encryptiondata_text|truncatechars:30 }}
+                                        </td>
+                                        <td>{{ i.encryptiondata_date|date:"M d, Y" }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>No encryption records found in the database.
+                        </div>
+                    {% endif %}
+                </div>
+</body>
+</html>

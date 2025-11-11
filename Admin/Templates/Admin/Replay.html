@@ -1,0 +1,115 @@
+{% extends 'Admin/Head.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reply</title>
+
+    <style>
+        /* Background Styling */
+
+        body{
+            margin: auto;
+        }
+        /* Container Styling */
+        .reply-container {
+            width: 300%;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.9);
+            text-align: center;
+            margin-top: 70px; /* Slightly pushed down */
+        }
+
+        /* Heading Styling */
+
+
+        /* Table Styling */
+        table {
+            width: 200%;
+            border-collapse: collapse;
+            background: #111;
+            color: #fff;
+            border: 1px solid #13e2fd;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 255, 234, 0.7);
+            margin-top: 10px; /* Push the table down a little more */
+        }
+
+        td {
+            padding: 10px;
+            border: 1px solid #00eeff;
+            font-size: 16px;
+        }
+
+        /* Input Styling */
+        input[type="text"] {
+            width: 90%;
+            padding: 10px;
+            border: 1px solid #0befff;
+            border-radius: 5px;
+            background: #fff;
+            color: #000;
+            font-size: 14px;
+        }
+
+        /* Button Styling */
+        input[type="submit"] {
+            background: linear-gradient(to right, #05ffea, #046b7e);
+            border: none;
+            color: #000;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s ease;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        input[type="submit"]:hover {
+            background: #fff;
+            color: #00d9ff;
+        }
+
+        /* Responsive Styling */
+        @media (max-width: 768px) {
+            .reply-container {
+                width: 90%;
+            }
+
+            input[type="text"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="">
+
+        <!-- Reply Form -->
+        <form action="" method="post">
+            {% csrf_token %}
+            <table border="2" align="center">
+                <tr>
+                    <td>Reply</td>
+                    <td><input type="text" required name="txt_replay" id="txt_replay" placeholder="Enter your reply..."></td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center"><input type="submit" value="Submit" name="btn_submit"></td>
+                </tr>
+            </table>
+        </form>
+
+    </div>
+</body>
+
+</html>
+{% endblock content %}

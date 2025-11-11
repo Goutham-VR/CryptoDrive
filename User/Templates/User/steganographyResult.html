@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Result</title>
+  </head>
+  <body>
+    {% if action == 'encoded' %}
+    <h1>Message Encoded!</h1>
+    <p><a href="{{ download_url }}" download>Download Encoded Image</a></p>
+    {% elif action == 'decoded' %}
+    <h1>Decoded Message:</h1>
+    <p>{{ message }}</p>
+    {% endif %}
+    <a href="{% url 'User:steganographyEncode' %}">Encode Another</a> |
+    <a href="{% url 'User:steganographyDecode' %}">Decode Another</a>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+{% extends 'Guest/Head.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Crypt - Login</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* General body styling */
+
+
+        /* Blurred overlay effect */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 0;
+        }
+
+        /* Login form container */
+        .login-container {
+            background: rgba(20, 20, 20, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(44, 220, 220, 0.5);
+            width: 350px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        /* Heading style */
+        .login-container h1 {
+            font-size: 2rem;
+            color: #00f5d4; /* Softer orange matching template */
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        /* Input fields styling */
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            background: #222; /* Darker tone like template */
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        /* Submit button styling */
+        input[type="submit"] {
+            background: #00f5d4; /* Softened light orange */
+            color: #111;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background: #00f5d4;
+            box-shadow: 0 0 10px #00f5d4;
+        }
+
+        /* Add hover effects on inputs */
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            box-shadow: 0 0 10px #00f5d4;
+        }
+
+        /* Error message styling */
+        .error-message {
+            color: #00f5d4;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 400px) {
+            .login-container {
+                width: 90%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="login-container">
+        <h1>Login</h1>
+        <form action="" method="post">
+            {% csrf_token %}
+            <input type="email" required name="txt_email" id="txt_email" placeholder="Email">
+            <input type="password" required name="pswd_password" id="pswd_password" placeholder="Password">
+            <input type="submit" value="Login" name="btn_submit">
+        </form>
+    </div>
+
+    {% if msg %}
+    <script>
+        alert("{{ msg }}");
+    </script>
+    {% endif %}
+</body>
+
+</html> 
+{% endblock content %}

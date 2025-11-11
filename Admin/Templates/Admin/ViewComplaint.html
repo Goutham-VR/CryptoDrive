@@ -1,0 +1,129 @@
+{% extends 'Admin/Head.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Complaint</title>
+
+    <style>
+
+
+
+        /* Heading Styling */
+        h1 {
+            color: #12f3ce;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: #111;
+            color: #fff;
+            border: 1px solid #12f3ce;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(17, 231, 185, 0.7);
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border: 1px solid #12f3ce;
+            font-size: 16px;
+        }
+
+        th {
+            background-color: #12f3ce;
+            color: #111;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #12f3ce;
+            color: #111;
+            transition: 0.3s ease;
+        }
+
+        /* Link Styling for "Reply" */
+        a {
+            color: #12f3ce;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #fff;
+        }
+
+        /* Button Styling */
+        button {
+            background: linear-gradient(to right, #17ecbe, #12f3ce);
+            border: none;
+            color: #000;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s ease;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #fff;
+            color: #12f3ce;
+        }
+
+        /* Responsive Styling */
+        @media (max-width: 768px) {
+            .complaint-container {
+                width: 90%;
+            }
+
+            table {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="complaint-container">
+
+        <!-- Complaint Table -->
+        <table border="2" align="center">
+            <tr>
+                <th>Sl No</th>
+                <th>User</th>
+                <th>Title</th>
+                <th>Content</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+            {% for i in data %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.user_id.user_name }}</td>
+                <td>{{ i.complaint_title }}</td>
+                <td>{{ i.complaint_content }}</td>
+                <td>{{ i.complaint_date }}</td>
+                <td><a href="{% url 'Admin:replay' i.id %}">Reply</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+
+      
+    </div>
+</body>
+
+</html>
+{% endblock content %}

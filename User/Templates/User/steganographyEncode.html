@@ -1,0 +1,403 @@
+{% extends 'User/Head.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steganography Tool</title>
+    <style>
+        /* Unique class names for steganography tool */
+        .steg-tab-content {
+            padding: 20px;
+            border: 1px solid #50272700;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            margin-bottom: 25px;
+            background-color: #000000B3;
+        }
+        
+        .steg-tab-btn {
+            border-radius: 8px 8px 0 0;
+            font-weight: 500;
+            padding: 12px 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .steg-tab-btn:hover {
+            background-color: #f0f0f000;
+        }
+        
+        .steg-tab-btn.active {
+            background-color: #f9f9f9;
+            border-bottom-color: #f9f9f9;
+        }
+        
+        .steg-download-link {
+            color: #4a6bff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .steg-download-link:hover {
+            color: #3a56d4;
+            text-decoration: underline;
+        }
+        
+        .steg-no-file, .steg-no-data {
+            color: #000000;
+            font-style: italic;
+        }
+        
+        .steg-textarea {
+            width: 100%;
+            margin: 12px 0;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #000000;
+            font-family: inherit;
+            transition: border 0.3s;
+        }
+        
+        .steg-textarea:focus {
+            border-color: #4a6bff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(74, 107, 255, 0.1);
+        }
+        
+        .steg-text-cell {
+            max-width: 300px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .steg-result-card {
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .steg-success-card {
+            background-color:#000000B3;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .steg-info-card {
+            background-color: #000000B3;
+            border-left: 4px solid #2196F3;
+        }
+        
+        .steg-action-btns {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .steg-table-container {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .steg-table {
+            margin-bottom: 0;
+        }
+        
+        .steg-table thead {
+            background-color: #4a6bff;
+            color: white;
+        }
+        
+        .steg-table th {
+            padding: 12px 15px;
+        }
+        
+        .steg-table td {
+            padding: 10px 15px;
+            vertical-align: middle;
+        }
+        
+        .steg-upload-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+        
+        .steg-upload-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px dashed #000000;
+            border-radius: 6px;
+            background-color: #fafafa;
+            transition: all 0.3s;
+        }
+        
+        .steg-upload-input:hover {
+            border-color: #4a6bff;
+            background-color: #f5f7ff;
+        }
+        
+        .steg-main-title {
+            color: #ffffff;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .steg-main-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #4a6bff;
+        }
+        
+        .steg-section-title {
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .steg-btn-primary {
+            background-color: #4a6bff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .steg-btn-primary:hover {
+            background-color: #3a56d4;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(74, 107, 255, 0.2);
+        }
+        
+        .steg-btn-outline {
+            border: 1px solid #4a6bff;
+            color: #4a6bff;
+            background: transparent;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .steg-btn-outline:hover {
+            background-color: #f5f7ff;
+            color: #3a56d4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4 mb-5">
+        <h1 class="steg-main-title">Secure Message Encoding</h1>
+        
+        <div class="mb-4">
+            <!-- <ul class="nav nav-tabs" id="stegTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link steg-tab-btn active" id="steg-encode-tab" data-bs-toggle="tab" data-bs-target="#steg-encode" type="button" role="tab">
+                        <i class="fas fa-lock me-2"></i>Encode Message
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link steg-tab-btn" id="steg-decode-tab" data-bs-toggle="tab" data-bs-target="#steg-decode" type="button" role="tab">
+                        <i class="fas fa-unlock me-2"></i>Decode Message
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link steg-tab-btn" id="steg-viewdata-tab" data-bs-toggle="tab" data-bs-target="#steg-viewdata" type="button" role="tab">
+                        <i class="fas fa-database me-2"></i>View Records
+                    </button>
+                </li>
+            </ul> -->
+            
+            <div class="tab-content steg-tab-content" id="stegTabContent">
+                <!-- Encode Tab -->
+                <div class="tab-pane fade show active" id="steg-encode" role="tabpanel">
+                    <h2 class="steg-section-title">Hide Your Secret Message</h2>
+                    <form method="post" enctype="multipart/form-data" action="{% url 'User:steganographyEncode' %}">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            <label for="steg-image" class="steg-upload-label">Select Image Carrier:</label>
+                            <input class="form-control steg-upload-input" type="file" name="image" id="steg-image" accept="image/*" required>
+                            <small class="text-muted">Choose a high-quality PNG or JPEG image</small>
+                        </div>
+                        <div class="mb-4">
+                            <label for="steg-message" class="steg-upload-label">Secret Message:</label>
+                            <textarea class="steg-textarea" name="message" id="steg-message" 
+                                      placeholder="Enter the message you want to hide in the image..." 
+                                      rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn steg-btn-primary">
+                            <i class="fas fa-shield-alt me-2"></i>Encode Message
+                        </button>
+                    </form>
+                    {% if error and action != 'decoded' and action != 'encoded' %}
+                        <div class="alert alert-danger mt-3">{{ error }}</div>
+                    {% endif %}
+                </div>
+                
+                <!-- Decode Tab -->
+                <div class="tab-pane fade" id="steg-decode" role="tabpanel">
+                    <h2 class="steg-section-title">Reveal Hidden Message</h2>
+                    <form method="post" enctype="multipart/form-data" action="{% url 'User:steganographyDecode' %}">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            <label for="steg-encoded-image" class="steg-upload-label">Select Encoded Image:</label>
+                            <input class="form-control steg-upload-input" type="file" name="image" id="steg-encoded-image" accept="image/*" required>
+                            <small class="text-muted">Upload an image containing a hidden message</small>
+                        </div>
+                        <button type="submit" class="btn steg-btn-primary">
+                            <i class="fas fa-search me-2"></i>Decode Message
+                        </button>
+                    </form>
+                    {% if error and action != 'decoded' and action != 'encoded' %}
+                        <div class="alert alert-danger mt-3">{{ error }}</div>
+                    {% endif %}
+                </div>
+                
+                <!-- View Data Tab -->
+                <div class="tab-pane fade" id="steg-viewdata" role="tabpanel">
+                    <h2 class="steg-section-title">Encryption Records</h2>
+                    {% if data %}
+                        <div class="steg-table-container">
+                            <table class="table steg-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>User</th>
+                                        <th>Encrypted File</th>
+                                        <th>Hidden Text</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for i in data %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ i.user_id.user_name }}</td>
+                                        <td>
+                                            {% if i.encryptiondata_file %}
+                                            <a href="/{{ i.encryptiondata_file }}" download class="steg-download-link">
+                                                <i class="fas fa-file-download me-1"></i>Download
+                                            </a>
+                                            {% else %}
+                                            <span class="steg-no-file">No file</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="steg-text-cell" title="{{ i.encryptiondata_text }}">
+                                            {{ i.encryptiondata_text|truncatechars:30 }}
+                                        </td>
+                                        <td>{{ i.encryptiondata_date|date:"M d, Y" }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>No encryption records found in the database.
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Result Tab (dynamically shown when needed) -->
+                {% if action %}
+                <div class="tab-pane fade show active" id="steg-result" role="tabpanel">
+                    {% if action == 'encoded' %}
+                    <div class="steg-result-card steg-success-card">
+                        <h3><i class="fas fa-check-circle text-success me-2"></i>Message Successfully Encoded!</h3>
+                        <p class="mt-3">Your secret message has been hidden in the image. Download the encoded image below:</p>
+                        <a href="{{ download_url }}" download class="btn steg-btn-primary mt-2">
+                            <i class="fas fa-download me-2"></i>Download Encoded Image
+                        </a>
+                        <div class="steg-action-btns">
+                            <a href="#" class="btn steg-btn-outline" onclick="stegSwitchTab('steg-encode-tab')">
+                                <i class="fas fa-lock me-2"></i>Encode Another
+                            </a>
+                            <a href="#" class="btn steg-btn-outline" onclick="stegSwitchTab('steg-decode-tab')">
+                                <i class="fas fa-unlock me-2"></i>Decode Another
+                            </a>
+                        </div>
+                    </div>
+                    {% elif action == 'decoded' %}
+                    <div class="steg-result-card steg-info-card">
+                        <h3><i class="fas fa-key text-primary me-2"></i>Message Decoded Successfully!</h3>
+                        <div class="mt-4 p-3 bg-white rounded">
+                            <h5>Hidden Message:</h5>
+                            <p class="lead">{{ message }}</p>
+                        </div>
+                        <div class="steg-action-btns">
+                            <a href="#" class="btn steg-btn-outline" onclick="stegSwitchTab('steg-encode-tab')">
+                                <i class="fas fa-lock me-2"></i>Encode Message
+                            </a>
+                            <a href="#" class="btn steg-btn-outline" onclick="stegSwitchTab('steg-decode-tab')">
+                                <i class="fas fa-unlock me-2"></i>Decode Another
+                            </a>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function stegSwitchTab(tabId) {
+            const tab = new bootstrap.Tab(document.getElementById(tabId));
+            tab.show();
+        }
+
+        // Show result tab if there's an action
+        {% if action %}
+            document.addEventListener('DOMContentLoaded', function() {
+                // Create a temporary tab for results
+                const tabList = document.querySelector('#stegTab');
+                const resultTab = document.createElement('li');
+                resultTab.className = 'nav-item';
+                resultTab.innerHTML = `
+                    <button class="nav-link steg-tab-btn active" id="steg-result-tab" data-bs-toggle="tab" data-bs-target="#steg-result" type="button" role="tab">
+                        <i class="fas fa-star me-2"></i>Result
+                    </button>
+                `;
+                tabList.appendChild(resultTab);
+                
+                // Hide other tab contents
+                document.querySelectorAll('#stegTabContent .tab-pane').forEach(pane => {
+                    pane.classList.remove('show', 'active');
+                });
+                
+                // Show result tab
+                document.getElementById('steg-result').classList.add('show', 'active');
+                
+                // Update tab buttons
+                document.querySelectorAll('#stegTab .nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                document.getElementById('steg-result-tab').classList.add('active');
+            });
+        {% endif %}
+    </script>
+</body>
+</html>
+
+{% endblock content %}

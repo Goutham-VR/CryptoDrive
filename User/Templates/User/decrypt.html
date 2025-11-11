@@ -1,0 +1,50 @@
+{% extends 'User/Head.html' %}
+{% block content %}
+
+<div class="min-h-screen flex items-center justify-center">
+  <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-lg">
+    
+    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+      🔐 Decrypt File
+    </h2>
+    
+    <p class="text-gray-600 text-center mb-4">
+      File: <span class="font-semibold text-blue-600">{{ file.encryptionfile_file.name }}</span>
+    </p>
+
+    {% if error %}
+      <div class="bg-red-100 text-red-700 px-4 py-3 rounded mb-4">
+        {{ error }}
+      </div>
+    {% endif %}
+
+    <form method="POST" class="space-y-5">
+      {% csrf_token %}
+      
+      <div>
+        <label for="key" class="block text-gray-700 font-medium mb-2">
+          Enter Decryption Key:
+        </label>
+        <input 
+          type="text" 
+          id="key"
+          name="encryption_key" 
+          required 
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Enter your key here"
+        >
+      </div>
+
+      <div class="flex justify-center">
+        <button 
+          type="submit" 
+          class="bg-blue-600 text-white px-6 py-2 rounded-lg shadow-md hover:bg-blue-700 transition"
+        >
+          🔓 Decrypt & View
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock content %}

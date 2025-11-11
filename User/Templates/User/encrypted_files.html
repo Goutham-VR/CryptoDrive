@@ -1,0 +1,128 @@
+{% extends 'User/Head.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Encrypted Files</title>
+  <style>
+
+    h2 {
+      margin-bottom: 20px;
+      font-weight: 600;
+      color: #202124;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #000000B3;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgb(11, 187, 163);
+    }
+
+    .card img {
+      max-width: 100%;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .filename {
+      font-size: 14px;
+      font-weight: 500;
+      color: #a1a1a1;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .date {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .actions a, .actions span {
+      display: inline-block;
+      font-size: 13px;
+      margin-right: 10px;
+      color: #1a73e8;
+      text-decoration: none;
+    }
+
+    .actions a:hover {
+      text-decoration: underline;
+    }
+
+    .no-file {
+      color: #d93025;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grid">
+    {% for file in files %}
+      <div class="card">
+        {% if file.encryptionfile_status == 0 %}
+          <div class="filename">{{ file.encryptionfile_file.name }}</div>
+          <div class="date">{{ file.encryptionfile_date }}</div>
+          <div class="actions">
+            <a href="{% url 'User:decrypt_with_key' file.id %}">🔓 Decrypt & View</a>
+          </div>
+        {% else %}
+          {% if file.decrypted_file %}
+            {% if file.filetype == "image" %}
+              <img src="{{ file.decrypted_file.url }}" alt="Decrypted File">
+              <div class="filename">{{ file.encryptionfile_file.name }}</div>
+              <div class="date">{{ file.encryptionfile_date }}</div>
+              <div class="actions">
+                <a href="{{ file.decrypted_file.url }}" download>⬇ Download</a>
+              </div>
+            {% elif file.filetype == "pdf" %}
+              <div class="filename">{{ file.encryptionfile_file.name }}</div>
+              <div class="date">{{ file.encryptionfile_date }}</div>
+              <div class="actions">
+                <a href="{{ file.decrypted_file.url }}" target="_blank">📄 View PDF</a>
+                <a href="{{ file.decrypted_file.url }}" download>⬇ Download</a>
+              </div>
+            {% else %}
+              <div class="filename">{{ file.encryptionfile_file.name }}</div>
+              <div class="date">{{ file.encryptionfile_date }}</div>
+              <div class="actions">
+                <a href="{{ file.decrypted_file.url }}" download>⬇ Download File</a>
+              </div>
+            {% endif %}
+          {% else %}
+            <div class="filename">{{ file.encryptionfile_file.name }}</div>
+            <div class="date">{{ file.encryptionfile_date }}</div>
+            <div class="actions">
+              <span class="no-file">❌ No decrypted file available</span>
+            </div>
+          {% endif %}
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</body>
+</html>
+<br>
+<br>
+{% endblock content %}

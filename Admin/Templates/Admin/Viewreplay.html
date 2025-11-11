@@ -1,0 +1,109 @@
+{% extends 'User/Head.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint List</title>
+
+    <style>
+
+
+        /* Container Styling */
+        .complaint-container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #f39c12;
+            box-shadow: 0 0 20px rgba(255, 165, 0, 0.7);
+        }
+
+        /* Heading Styling */
+        h1 {
+            color: #f39c12;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #fff;
+            border: none;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            font-size: 16px;
+            border-bottom: 1px solid #f39c12;
+        }
+
+        th {
+            background: rgba(0, 0, 0, 0.8);
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(255, 165, 0, 0.2);
+        }
+
+        tr:hover {
+            background: rgba(255, 165, 0, 0.4);
+        }
+
+        /* Responsive Styling */
+        @media (max-width: 768px) {
+            .complaint-container {
+                width: 90%;
+            }
+
+            table {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="complaint-container">
+        <h1>Complaints List</h1>
+
+        <!-- Complaint Table -->
+        <form action="" method="post">
+            <table border="0" align="center">
+                <tr>
+                    <th>Slno</th>
+                    <th>User</th>
+                    <th>Title</th>
+                    <th>Content</th>
+                    <th>Date</th>
+                    <th>Replay</th>
+                </tr>
+                {% for i in data %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ i.user_id.user_name }}</td>
+                    <td>{{ i.complaint_title }}</td>
+                    <td>{{ i.complaint_content }}</td>
+                    <td>{{ i.complaint_date }}</td>
+                    <td>{{ i.complaint_replay }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </form>
+    </div>
+</body>
+
+</html>
+{% endblock content %}

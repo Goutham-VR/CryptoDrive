@@ -1,0 +1,124 @@
+{% extends 'User/Head.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback</title>
+
+    <style>
+        /* Background Styling */
+    
+
+        /* Container Styling */
+        .feedback-container {
+            width: 40%;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Heading Styling */
+        h1 {
+            color: #12f3bb;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Feedback Title Bar Styling */
+        .title-bar {
+            background: linear-gradient(to right, #12f3bb, #12f3bb);
+            color: #000;
+            padding: 8px;
+            text-align: center;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            color: #fff;
+            border-collapse: collapse;
+            border: 1px solid #12f3bb;
+            margin-bottom: 15px;
+        }
+
+        td {
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #12f3bb;
+            font-size: 14px;
+        }
+
+        /* Input Field Styling (White Background for Feedback Box) */
+        input[type="text"] {
+            width: 80%;
+            padding: 6px;
+            border: none;
+            border-radius: 5px;
+            background: #fff; /* White background */
+            color: #000; /* Black text inside */
+            font-size: 14px;
+        }
+
+        /* Button Styling */
+        input[type="submit"] {
+            background: linear-gradient(to right, #12f3bb, #12f3bb);
+            border: none;
+            color: #000;
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s ease;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input[type="submit"]:hover {
+            background: #fff;
+            color: #12f3bb;
+        }
+
+        /* Table Header Row Styling */
+        .table-header {
+            background: linear-gradient(to right, #12f3bb, #12f3bb);
+            color: #000;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="feedback-container">
+        <h1>Feedback</h1>
+        <div class="title-bar">Share Your Feedback</div>
+        <form action="" method="post">
+            {% csrf_token %}
+            <table>
+                <tr>
+                    <td>Feedback</td>
+                    <td><input type="text" required name="txt_feedback" id="txt_feedback"></td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center"><input type="submit" value="Submit" name="btn_submit"></td>
+                </tr>
+            </table>
+
+            
+        </form>
+    </div>
+</body>
+
+</html>
+{% endblock content %}

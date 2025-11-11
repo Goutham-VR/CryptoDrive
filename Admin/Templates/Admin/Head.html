@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureDocs Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+      color: #e0e0e0;
+      overflow-x: hidden;
+    }
+    .glow-text {
+      text-shadow: 0 0 15px #00f5d4, 0 0 25px #00bbf9;
+    }
+    .sidebar {
+      background: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,30,30,0.7));
+      border-right: 2px solid rgba(0, 255, 200, 0.3);
+      box-shadow: 4px 0 20px rgba(0,255,200,0.2);
+      width: 250px;
+      min-height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding: 20px;
+      z-index: 50;
+    }
+    .sidebar a {
+      display: block;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      transition: all 0.3s;
+      color: #e0e0e0;
+    }
+    .sidebar a:hover {
+      background: rgba(0,255,200,0.1);
+      color: #00f5d4;
+      text-shadow: 0 0 8px #00f5d4;
+    }
+    .sidebar h1 {
+      margin-bottom: 30px;
+    }
+    .dropdown {
+      display: none;
+      margin-left: 10px;
+    }
+    .dropdown a {
+      font-size: 0.9rem;
+    }
+    .content {
+      margin:auto;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex" >
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h1 class="text-2xl font-bold text-cyan-400 glow-text">SecureDocs</h1>
+    <a href="{% url 'Admin:homepage' %}">HomePage</a>
+    <a href="{% url 'Admin:district' %}">District</a>
+    <a href="{% url 'Admin:place' %}">Place</a>
+    <a href="{% url 'Admin:viewfeedback' %}">View Feedback</a>
+    <a href="{% url 'Admin:Viewcomplaint' %}">View Complaint</a>
+    <a href="{% url 'Guest:index' %}">Logout</a>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+    <div align="center">
+    {% block content %}
+    {% endblock %}
+    </div>
+  </main>
+
+</body>
+</html>
